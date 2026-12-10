@@ -4,6 +4,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-10",
   "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
   "preview_urls": false,
   "observability": {
     "enabled": true,
@@ -14,9 +15,5 @@
     "traces": {
       "enabled": true
     }
-  },
-  "vars": {
-    "WORDPRESS_SITE_URL": "https://your-store.com",
-    "WORDPRESS_USERNAME": "your-username"
   }
 }

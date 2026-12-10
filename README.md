@@ -47,7 +47,7 @@ npm install
 
 ### 2. 配置环境变量
 
-修改 `wrangler.jsonc` 中的 `vars`，或者在 Cloudflare 仪表盘中添加加密变量（Secrets）：
+本项目在 `wrangler.jsonc` 中启用了 `"keep_vars": true` 且不保留明文 `vars`，部署后请在 Cloudflare 仪表盘（**Settings → Variables and Secrets**）或通过 Wrangler 命令行配置以下变量（后续 GitHub 自动部署会保留你在控制台填好的变量与密钥，不会被覆盖）：
 
 ```bash
 # 推荐使用 Wrangler 命令行安全添加敏感密钥：
@@ -58,10 +58,10 @@ npx wrangler secret put MCP_AUTH_TOKEN
 ```
 
 变量清单：
-* `WORDPRESS_SITE_URL`: 你的 WordPress 网站地址（如 `https://your-store.com`）
+* `WORDPRESS_SITE_URL`: 你的 WordPress 网站地址（如 `https://your-store.com`，可在控制台设为普通变量）
 * `WOOCOMMERCE_CONSUMER_KEY`: WooCommerce 生成的 `ck_...` 密钥
 * `WOOCOMMERCE_CONSUMER_SECRET`: WooCommerce 生成的 `cs_...` 密钥
-* `WORDPRESS_USERNAME`: （可选）WordPress 用户名（用于媒体库管理）
+* `WORDPRESS_USERNAME`: （可选）WordPress 用户名（用于媒体库管理，可在控制台设为普通变量）
 * `WORDPRESS_APP_PASSWORD`: （可选）WordPress 应用程序密码
 * `MCP_AUTH_TOKEN`: （必填）你为该 MCP 接口设置的自定义 Bearer Token 访问口令（未配置将拒绝请求）
 
